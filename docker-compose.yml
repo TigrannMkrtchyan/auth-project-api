@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: app-mongo
+    restart: unless-stopped
+    ports:
+      - "${DATABASE_PORT}:${DATABASE_PORT}"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${DATABASE_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
